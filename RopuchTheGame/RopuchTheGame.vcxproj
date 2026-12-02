@@ -142,7 +142,15 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Obstacles.cpp" />
+    <ClCompile Include="Ropuch.cpp" />
     <ClCompile Include="RopuchTheGame.cpp" />
+    <ClCompile Include="World.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Obstacles.h" />
+    <ClInclude Include="Ropuch.h" />
+    <ClInclude Include="World.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

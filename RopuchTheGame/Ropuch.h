@@ -1,0 +1,15 @@
+#pragma once
+#include <SFML/Graphics.hpp>
+
+class Ropuch {
+private:
+    sf::Vector2f position;
+    sf::RectangleShape shape; //kwadratowy ropuch xd
+    float speed;
+
+public:
+    Ropuch(float startX, float startY);
+    void update();
+    void handleInput(sf::Keyboard::Key key);
+    void draw(sf::RenderWindow& window) const;
+};
