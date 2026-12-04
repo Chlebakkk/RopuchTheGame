@@ -6,9 +6,12 @@ private:
     sf::Vector2f position;
     sf::RectangleShape shape;
     float speed;
+    float width;
 
 public:
-    Obstacle(float startX, float startY, float spd);
+    Obstacle(float startX, float startY, float spd, float w, sf::Color color);
     void update();
     void draw(sf::RenderWindow& window) const;
+    sf::FloatRect getBounds() const;
+    float getSpeed() const;
 };

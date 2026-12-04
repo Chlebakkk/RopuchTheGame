@@ -4,23 +4,37 @@
 #include "Obstacles.h"
 #include "Ropuch.h"
 
+enum class LaneType {
+    Safe,
+    Road,
+    River
+};
+
 class Lane {
 private:
     float yPosition;
+    LaneType type;
     sf::RectangleShape background;
     std::vector<Obstacle> obstacles;
 
 public:
-    Lane(float y, sf::Color color);
-    void addObstacle(float startX, float speed);
+    Lane(float y, LaneType laneType, sf::Color color);
+    void addObstacle(float startX, float speed, float width, sf::Color color);
     void update();
     void draw(sf::RenderWindow& window) const;
+
+    bool checkCollision(const sf::FloatRect& playerBounds) const;
+    LaneType getType() const;
+    float getY() const;
+    float getLaneSpeed() const;
 };
 
 class World {
 private:
     std::vector<Lane> lanes;
     Ropuch player;
+    bool isGameOver;
+    sf::RectangleShape deathShape;
 
 public:
     World();

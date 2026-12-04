@@ -1,22 +1,38 @@
 #include "Obstacles.h"
 
-Obstacle::Obstacle(float startX, float startY, float spd) {
+Obstacle::Obstacle(float startX, float startY, float spd, float w, sf::Color color) {
     position = { startX, startY };
     speed = spd;
-    shape.setSize({ 70.0f, 40.f });
-    shape.setFillColor(sf::Color::Red);
+    width = w;
+    shape.setSize({ width, 40.f });
+    shape.setFillColor(color);
     shape.setPosition(position);
 }
 
 void Obstacle::update() {
-    position.x -= speed;
+    position.x += speed;
 
-    if (position.x < -70.0f) {
+    //auta lecą w lewo
+    if (speed < 0.0f && position.x < -width) {
         position.x = 800.0f;
     }
+
+    //kłody lecą w prawo
+    else if (speed > 0.0f && position.x > 800.0f) {
+        position.x = -width;
+    }
+
     shape.setPosition(position);
 }
 
 void Obstacle::draw(sf::RenderWindow& window) const {
     window.draw(shape);
+}
+
+sf::FloatRect Obstacle::getBounds() const {
+    return shape.getGlobalBounds();
+}
+
+float Obstacle::getSpeed() const {
+    return speed;
 }

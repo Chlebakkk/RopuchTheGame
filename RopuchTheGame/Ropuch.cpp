@@ -29,6 +29,16 @@ void Ropuch::handleInput(sf::Keyboard::Key key) {
     }
 }
 
+void Ropuch::move(float dx, float dy) {
+    position.x += dx;
+    position.y += dy;
+    shape.setPosition(position);
+}
+
 void Ropuch::draw(sf::RenderWindow& window) const {
     window.draw(shape);
+}
+
+sf::FloatRect Ropuch::getBounds() const {
+    return shape.getGlobalBounds();
 }
