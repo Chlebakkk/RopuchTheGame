@@ -1,4 +1,5 @@
 #include "World.h"
+#include <iostream>
 #include <random>
 
 //Lane
@@ -11,8 +12,8 @@ Lane::Lane(float y, LaneType laneType, sf::Color color) {
     background.setFillColor(color);
 }
 
-void Lane::addObstacle(float startX, float speed, float width, sf::Color color) {
-    obstacles.emplace_back(startX, yPosition + 5.0f, speed, width, color);
+void Lane::addObstacle(float startX, float speed, float width, const sf::Texture* texture) {
+    obstacles.emplace_back(startX, yPosition + 5.0f, speed, width, texture);
 }
 
 void Lane::update() {
@@ -54,7 +55,18 @@ float Lane::getLaneSpeed() const {
 World::World() : player(355.0f, 555.0f) {
     isGameOver = false;
     deathShape.setSize({ 50.0f, 50.0f });
-    deathShape.setFillColor(sf::Color::Yellow);
+    deathShape.setFillColor(sf::Color::White);
+
+    //załadowanie tekstur
+    if (!ropuchTex.loadFromFile("ropuch.jpg") ||
+        !carTex.loadFromFile("car.jpg") ||
+        !logTex.loadFromFile("log.jpg") ||
+        !explosionTex.loadFromFile("explosion.jpg") ||
+        !waterdropTex.loadFromFile("waterdrop.jpg")) {
+        std::cerr << "Blad: Nie udalo sie zaladowac ktoregos pliku graficznego!\n";
+    }
+
+    player.setTexture(&ropuchTex);
 
     std::random_device rd;
     std::mt19937 gen(rd());
@@ -91,7 +103,7 @@ World::World() : player(355.0f, 555.0f) {
 
             for (int j = 0; j < numCars; j++) {
                 float carX = startOffset + (j * spacing);
-                lanes.back().addObstacle(carX, laneSpeed, 70.0f, sf::Color::Red);
+                lanes.back().addObstacle(carX, laneSpeed, 70.0f, &carTex);
             }
         }
         else {
@@ -107,7 +119,7 @@ World::World() : player(355.0f, 555.0f) {
 
             for (int j = 0; j < numLogs; j++) {
                 float logX = (startOffset + (j * spacing)) - logWidth;
-                lanes.back().addObstacle(logX, laneSpeed, logWidth, sf::Color(139, 69, 19));
+                lanes.back().addObstacle(logX, laneSpeed, logWidth, &logTex);
             }
         }
     }
@@ -133,7 +145,7 @@ void World::update() {
             if (lane.getType() == LaneType::Road) {
                 if (lane.checkCollision(playerBounds)) {
                     isGameOver = true;
-                    deathShape.setFillColor(sf::Color::Yellow);
+                    deathShape.setTexture(&explosionTex);
                     deathShape.setPosition({ playerBounds.position.x - 5.0f, playerBounds.position.y - 5.0f });
                 }
             }
@@ -141,19 +153,11 @@ void World::update() {
             else if (lane.getType() == LaneType::River) {
                 if (lane.checkCollision(playerBounds)) {
                     player.move(lane.getLaneSpeed(), 0.0f); //pływanie
-
-                    //jeśli kłoda wywiezie Ropucha poza prawą krawędź -> koniec
-                    sf::FloatRect newBounds = player.getBounds();
-                    if (newBounds.position.x < 0.0f || newBounds.position.x + newBounds.size.x > 800.0f) {
-                        isGameOver = true;
-                        deathShape.setFillColor(sf::Color(sf::Color::Yellow));
-                        deathShape.setPosition({ newBounds.position.x - 5.0f, newBounds.position.y - 5.0f });
-                    }
                 }
                 else {
-                    //Ropuch utonął
+                    //ropuch wpadł do wody
                     isGameOver = true;
-                    deathShape.setFillColor(sf::Color(100, 220, 255));
+                    deathShape.setTexture(&waterdropTex);
                     deathShape.setPosition({ playerBounds.position.x - 5.0f, playerBounds.position.y - 5.0f });
                 }
             }

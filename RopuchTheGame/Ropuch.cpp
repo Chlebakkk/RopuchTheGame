@@ -32,11 +32,27 @@ void Ropuch::handleInput(sf::Keyboard::Key key) {
 void Ropuch::move(float dx, float dy) {
     position.x += dx;
     position.y += dy;
+
+    //Ropuch blokuje się na krawędziach ekranu
+    if (position.x < 0.0f) {
+        position.x = 0.0f;
+    }
+    else if (position.x + 40.0f > 800.0f) {
+        position.x = 760.0f;
+    }
+
     shape.setPosition(position);
 }
 
 void Ropuch::draw(sf::RenderWindow& window) const {
     window.draw(shape);
+}
+
+void Ropuch::setTexture(const sf::Texture* texture) {
+    if (texture != nullptr) {
+        shape.setTexture(texture);
+        shape.setFillColor(sf::Color::White); //żeby nie barwić zdjęcia na zielono
+    }
 }
 
 sf::FloatRect Ropuch::getBounds() const {

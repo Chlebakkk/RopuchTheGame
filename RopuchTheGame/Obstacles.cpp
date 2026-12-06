@@ -1,12 +1,17 @@
 #include "Obstacles.h"
 
-Obstacle::Obstacle(float startX, float startY, float spd, float w, sf::Color color) {
+Obstacle::Obstacle(float startX, float startY, float spd, float w, const sf::Texture* texture) {
     position = { startX, startY };
     speed = spd;
     width = w;
     shape.setSize({ width, 40.f });
-    shape.setFillColor(color);
     shape.setPosition(position);
+
+
+    if (texture != nullptr) {
+        shape.setTexture(texture);
+        shape.setFillColor(sf::Color::White);
+    }
 }
 
 void Obstacle::update() {

@@ -19,7 +19,7 @@ private:
 
 public:
     Lane(float y, LaneType laneType, sf::Color color);
-    void addObstacle(float startX, float speed, float width, sf::Color color);
+    void addObstacle(float startX, float speed, float width, const sf::Texture* texture);
     void update();
     void draw(sf::RenderWindow& window) const;
 
@@ -35,6 +35,13 @@ private:
     Ropuch player;
     bool isGameOver;
     sf::RectangleShape deathShape;
+
+    //tekstury
+    sf::Texture ropuchTex;
+    sf::Texture carTex;
+    sf::Texture logTex;
+    sf::Texture explosionTex;
+    sf::Texture waterdropTex;
 
 public:
     World();

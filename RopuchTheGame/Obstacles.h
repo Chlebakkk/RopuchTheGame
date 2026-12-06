@@ -9,7 +9,7 @@ private:
     float width;
 
 public:
-    Obstacle(float startX, float startY, float spd, float w, sf::Color color);
+    Obstacle(float startX, float startY, float spd, float w, const sf::Texture* texture);
     void update();
     void draw(sf::RenderWindow& window) const;
     sf::FloatRect getBounds() const;

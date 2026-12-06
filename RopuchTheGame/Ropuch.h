@@ -9,6 +9,7 @@ private:
 
 public:
     Ropuch(float startX, float startY);
+    void setTexture(const sf::Texture* texture);
     void update();
     void handleInput(sf::Keyboard::Key key);
     void move(float dx, float dy);
