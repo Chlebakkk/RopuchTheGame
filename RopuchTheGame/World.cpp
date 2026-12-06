@@ -115,7 +115,7 @@ Lane World::createLane(float y, bool forceSafe) {
     }
 }
 
-World::World() : player(355.0f, 555.0f), scoreText(font) {
+World::World() : player(355.0f, 555.0f), scoreText(font), gen(std::random_device{}()) {
     isGameOver = false;
     deathAnimProgress = 0.0f;
     scrollRemaining = 0.0f;
