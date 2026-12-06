@@ -158,6 +158,10 @@ World::World() : player(355.0f, 555.0f), scoreText(font) {
 //pętla wszystkigo (logiki gry)
 void World::update() {
     if (isGameOver) {
+        if (deathAnimProgress == 0.0f) {
+            gameOverScreen.setScore(score);
+        }
+
         if (deathAnimProgress < 1.0f) {
             deathAnimProgress += 0.05f;
             if (deathAnimProgress > 1.0f) {
@@ -243,9 +247,16 @@ void World::draw(sf::RenderWindow& window) const {
 
     if (isGameOver) {
         window.draw(deathShape);
+        gameOverScreen.draw(window); //"nakładka" gameover
     }
 
-    window.draw(scoreText);
+    else {
+        window.draw(scoreText);
+    }
+}
+
+bool World::isOver() const {
+    return isGameOver;
 }
 
 void World::handleInput(sf::Keyboard::Key key) {

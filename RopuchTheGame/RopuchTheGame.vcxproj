@@ -142,12 +142,16 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="gameover.cpp" />
+    <ClCompile Include="menu.cpp" />
     <ClCompile Include="Obstacles.cpp" />
     <ClCompile Include="Ropuch.cpp" />
     <ClCompile Include="RopuchTheGame.cpp" />
     <ClCompile Include="World.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="gameover.h" />
+    <ClInclude Include="menu.h" />
     <ClInclude Include="Obstacles.h" />
     <ClInclude Include="Ropuch.h" />
     <ClInclude Include="World.h" />

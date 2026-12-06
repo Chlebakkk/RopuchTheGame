@@ -5,6 +5,7 @@
 #include <string>
 #include "Obstacles.h"
 #include "Ropuch.h"
+#include "gameover.h"
 
 enum class LaneType {
     Safe,
@@ -58,6 +59,9 @@ private:
     sf::Texture explosionTex;
     sf::Texture waterdropTex;
 
+    //game over
+    GameOver gameOverScreen;
+
     Lane createLane(float y, bool forceSafe = false);
 
 public:
@@ -65,4 +69,5 @@ public:
     void update();
     void draw(sf::RenderWindow& window) const;
     void handleInput(sf::Keyboard::Key key);
+    bool isOver() const;
 };
