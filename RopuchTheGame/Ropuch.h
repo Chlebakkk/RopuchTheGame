@@ -6,6 +6,7 @@ private:
     sf::Vector2f position;
     sf::RectangleShape shape; //kwadratowy ropuch xd
     float speed;
+    sf::Vector2f currentScale;
 
 public:
     Ropuch(float startX, float startY);

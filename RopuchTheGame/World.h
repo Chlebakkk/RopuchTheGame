@@ -35,6 +35,7 @@ private:
     Ropuch player;
     bool isGameOver;
     sf::RectangleShape deathShape;
+    float deathAnimProgress;
 
     //tekstury
     sf::Texture ropuchTex;

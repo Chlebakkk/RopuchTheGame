@@ -54,7 +54,8 @@ float Lane::getLaneSpeed() const {
 //World
 World::World() : player(355.0f, 555.0f) {
     isGameOver = false;
-    deathShape.setSize({ 50.0f, 50.0f });
+    deathShape.setSize({ 60.0f, 60.0f });
+    deathShape.setOrigin({ 30.0f, 30.0f });
     deathShape.setFillColor(sf::Color::White);
 
     //załadowanie tekstur
@@ -127,6 +128,25 @@ World::World() : player(355.0f, 555.0f) {
 
 void World::update() {
     if (isGameOver) {
+        if (deathAnimProgress < 1.0f) {
+            deathAnimProgress += 0.05f; //czas animacji śmierci
+            if (deathAnimProgress > 1.0f) {
+                deathAnimProgress = 1.0f;
+            }
+
+            float scale = 1.0f;
+            if (deathAnimProgress < 0.4f) {
+                //szybkie powiększenie
+                float t = deathAnimProgress / 0.4f;
+                scale = 0.5f + (1.0f * t);
+            }
+            else {
+                //powrót z 1.5 i zablokowanie na docelowym rozmiarze
+                float t = (deathAnimProgress - 0.4f) / 0.6f;
+                scale = 1.5f - (0.5f * t);
+            }
+            deathShape.setScale({ scale, scale });
+        }
         return;
     }
 
@@ -146,7 +166,7 @@ void World::update() {
                 if (lane.checkCollision(playerBounds)) {
                     isGameOver = true;
                     deathShape.setTexture(&explosionTex);
-                    deathShape.setPosition({ playerBounds.position.x - 5.0f, playerBounds.position.y - 5.0f });
+                    deathShape.setPosition({ playerBounds.position.x + 20.0f, playerBounds.position.y + 20.0f });
                 }
             }
             //jeśli to rzeka: brak kłody = utonięcie, kłoda = tratwa
@@ -158,7 +178,7 @@ void World::update() {
                     //ropuch wpadł do wody
                     isGameOver = true;
                     deathShape.setTexture(&waterdropTex);
-                    deathShape.setPosition({ playerBounds.position.x - 5.0f, playerBounds.position.y - 5.0f });
+                    deathShape.setPosition({ playerBounds.position.x + 20.0f, playerBounds.position.y + 20.0f });
                 }
             }
             break;
