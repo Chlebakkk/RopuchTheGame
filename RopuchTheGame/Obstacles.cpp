@@ -30,6 +30,11 @@ void Obstacle::update() {
     shape.setPosition(position);
 }
 
+void Obstacle::moveDown(float dy) {
+    position.y += dy;
+    shape.setPosition(position);
+}
+
 void Obstacle::draw(sf::RenderWindow& window) const {
     window.draw(shape);
 }

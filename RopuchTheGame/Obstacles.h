@@ -11,6 +11,7 @@ private:
 public:
     Obstacle(float startX, float startY, float spd, float w, const sf::Texture* texture);
     void update();
+    void moveDown(float dy);
     void draw(sf::RenderWindow& window) const;
     sf::FloatRect getBounds() const;
     float getSpeed() const;
